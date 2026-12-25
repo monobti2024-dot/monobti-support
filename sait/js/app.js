@@ -37,7 +37,7 @@ function route() {
   let raw = ''; try { raw = decodeURIComponent(location.hash.slice(1)); } catch { raw = ''; } if (raw === 'z-monobti') return { name: 'tehnichnij-pasport' };
   if (own(Pages.all, raw)) return { name: raw }; if (own(DATA.OLD, raw)) return { name: DATA.OLD[raw], old: raw }; if (other.has(raw)) return { name: 'inshi-poslugi', item: raw, old: raw }; return { name: '' };
 }
-let leave = null; let last = null; let link = false; const spots = new Map(); const open = (h) => { link = true; location.hash = h; };
+let leave = null; let last = null; let link = false; const here = () => route().name; const spots = new Map(); const open = (h) => { link = true; location.hash = h; };
 function sweep(main, back) {
   if (Stage.calm() || !main.animate) return; const W = innerWidth; const T = 640; const L = $$('.words > *, .tool, .box, .panel, .say, .view > .seg, .view > .road, .home .road, .slide, .sheet > .wrap, .mist > .wrap, .band > .wrap, .foot-all > .wrap', main);
   for (const el of L) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || !r.width) continue; const a = Math.max(0, r.left / W); const w = Math.min(1, r.width / W); el.animate([{ clipPath: back ? 'inset(-14px -14px -14px 100%)' : 'inset(-14px 100% -14px -14px)' }, { clipPath: 'inset(-14px -14px -14px -14px)' }], { duration: Math.max(180, T * w), delay: T * (back ? Math.max(0, 1 - a - w) : a), easing: 'linear', fill: 'backwards' }); }
@@ -61,6 +61,6 @@ function start() {
   try { history.scrollRestoration = 'manual'; } catch { /* браузер вирішить сам */ }
   wear(); show(true); pace();
 }
-return { $, $$, esc, chk, store, visit, tidy, again, open, start, NAV };
+return { $, $$, esc, chk, store, visit, tidy, again, open, here, start, NAV };
 })();
 App.start();
